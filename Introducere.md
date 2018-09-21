@@ -1,0 +1,1 @@
+**Cerinta proiect:** Sa se scrie un program care sa aplice **algoritmul CYK** pentru a verifica generarea unui cuvânt de către o gramatică în F.N.Chomsky).
