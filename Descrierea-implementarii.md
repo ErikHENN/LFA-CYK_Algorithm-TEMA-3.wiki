@@ -1,33 +1,25 @@
-**Programul foloseste o reprezentare sub forma de graf pe baza de lista de adiacenta.**
-### Citirea se face in functia `citire_automat`.
-Astfel clasa Nod reprezinta caracteristicile unui nod al automatului, stare, numarul de legaturi (nrm) si Muchia de legatura cu ale sale caracteristici definite in clasa Muchie (id-ul nodului cu care se leaga muchia si litera transmisa prin intermediul ei).
-Deci pentru fiecare nod din automat voi citi NRM legaturi, ale caror caracteristici sunt stocate in listele de adiacenta (leg, lit) ale clasei Muchie pe pozitii similare.
-Dupa citirea datelor fiecarui nod, retin obiectul de tip nod in lista de obiecte automat, unde voi avea practic graful cu toate caracteristicile necesare.
+Notăm cu V(i j) mulţimea de neterminale care pot genera acea porţiune din cuvântul de
+intrare care începe de pe poziţia i şi are lungimea j.
 
-### Creearea tabelului prin functia `creeazaTabelAutomat`
+## IDEE: (notatiile urmatoare sunt orientative, servesc drept exemplu si pentru a usura exprimarea)
 
-@AFN - Reprezinta AFN-ul pentru care creez automatul. 
-Ii setez default value ca fiind un obiect al clasei automat deoarece vreau sa-l fortez sa foloseasca acest tip de date
+Ideea este de a împărţi cuvântul în două părţi în toate modurile posibile. Dacă prima
+parte poate fi generată de neterminalul B, a doua parte poate fi generată de neterminalul
+C şi avem în gramatică producţia “A→BC”, atunci înseamnă că întreg cuvântul poate fi
+generat de neterminalul A.
+Observăm că avem împărţiri posibile pentru k=1 (prima literă în prima parte, iar restul în
+a doua), k=2 (primele două litere în prima parte, iar restul în a doua), ... până la k=j–1
+(doar ultima literă în a doua parte, iar restul în prima).
 
-Creez lista de noduri (retiune ca string) ale automatului. Pe baza acestei liste creez DataFrame-ul PANDAS
-avand ca index de linie lista de noduri (0,1,2,01,012,etc.) si ca index de coloana cate o litera din alfabetul automatei. 
-De asemenea pe coloane adaug si coloana '@' ce reprezinta faptul ca nodul a fost sau nu vizitat si procesat.
+Valoare pe care o calculăm este Vi j pentru cuvântul care începe la poziţia i şi are
+lungimea j.
+Prima parte (generată de neterminalul B) conţine primele k litere din cuvânt. Deci va
+începe la poziţia i (la fel ca întreg cuvântul) şi va avea lungime k, deci Vi k.
+A doua parte (generată de neterminalul C) conţine restul de litere, adică j–k, şi începe cu
+k poziţii mai în dreapta faţă de cuvântul total, adică la i+k, deci avem Vi+k, j-k.
 
-Dupa ce imi generez structura tabelului, completez prima parte cu nodurile simple ale AFN-ului, punand pe pozitia
-(litera, nod) din tabel, reprezentat in format  (coloana, linie), lista de noduri in care se poate ajunge din nodul @nod
-cu litera @litera.
-
-Dupa ce am generat prima parte a tabelului, marchez toate noduri ca fiind nevizitate, adaugand FALSE pe coloana '@'
-
-Mai departe generez nodurile combinate parcurgand progresiv, toate nodurile pentru fiecare litera, 
-si creez linie noua pentru noua combinatie de tranzitii rezultata din reuniunea elementelor
-functiei tranzitiei curente cu litera curenta.
-
-
-In final parcurg din nou tabelul si il completez similar procedeului de mai sus atunci cand gasesc o valoare 'False' 
-in dreptul unei litere. Este nevoie sa ma intorc deoarece, in timp ce generez tranzitii noi pentru litera 'b' spre exemplu
-acestea vor apara si pentru litera 'a' (valoare in tabel fiind initializata prin False) la care nu ma 
-voi intoarce prin generarea tuturor tranzitiilor noi din AFD.
-
-### Conversia din formatul de tabel in formatul de graf se realizeaza prin functia `conversie`
-Functia interpreteaza tabelul si il transpune, creand AFD-ul in formatul definit la citire din AFN-ul transmis ca parametru
+## Răspunsul final pe care îl căutăm:
+** Răspunsul final pe care îl căutăm **este V1, |w| adică mulţimea de neterminale din care
+putem genera cuvântul dat începând de pe prima poziţie şi având lungimea egală cu
+întreg cuvântul. Dacă în această mulţime se va găsi şi simbolul de start S, înseamnă că
+cuvântul este generat de gramatică. Dacă nu, atunci nu este generat
